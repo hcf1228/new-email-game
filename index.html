@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Email 寫作闖關遊戲｜洪瓊芳老師</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text2: #555;
+    --text3: #888;
+    --green-bg: #e8f5e1; --green-text: #2d6a1a; --green-border: #a8d88a;
+    --amber-bg: #fdf3dc; --amber-text: #7a4d00; --amber-border: #f5c96a;
+    --red-bg: #fdecea; --red-text: #8a1f1f; --red-border: #f5a0a0;
+    --blue-bg: #e8f0fd; --blue-text: #1a3fa0; --blue-border: #92b4f5;
+    --accent: #2563eb;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+  .wrap { width: 100%; max-width: 680px; }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  header .klass {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  header p { font-size: 14px; color: var(--text2); }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-sm { padding: 1rem 1.25rem; }
+
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+  .progress-bar { display: flex; gap: 6px; }
+  .prog-seg { flex: 1; height: 5px; border-radius: 3px; background: var(--border); transition: background 0.4s; }
+  .prog-seg.done { background: #22c55e; }
+  .prog-seg.active { background: var(--accent); }
+
+  .stage-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--blue-bg);
+    border: 0.5px solid var(--blue-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .stage-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .stage-desc { font-size: 13.5px; color: var(--text2); line-height: 1.7; margin-bottom: 1.25rem; white-space: pre-line; }
+
+  .email-preview {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    font-size: 13px; line-height: 1.75;
+    color: var(--text);
+    white-space: pre-wrap;
+    margin-bottom: 1.25rem;
+    font-family: 'Noto Sans TC', monospace;
+  }
+
+  .rubric-box { margin-bottom: 1rem; }
+  .rubric-box .rb-label { font-size: 12px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; margin-bottom: 8px; text-transform: uppercase; }
+  .rubric-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text2); padding: 5px 0; border-bottom: 0.5px solid var(--border); }
+  .rubric-item:last-child { border-bottom: none; }
+  .rubric-item .ri-num { width: 20px; height: 20px; border-radius: 50%; background: var(--blue-bg); color: var(--blue-text); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+  .options-list { display: flex; flex-direction: column; gap: 7px; }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13.5px; color: var(--text);
+    background: var(--surface);
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .opt-label:hover { background: var(--surface2); border-color: var(--border2); }
+  .opt-label input { margin-top: 3px; flex-shrink: 0; accent-color: var(--accent); }
+  .opt-label.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); pointer-events: none; }
+  .opt-label.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); pointer-events: none; }
+  .opt-label.missed { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); pointer-events: none; }
+  .opt-label.neutral { pointer-events: none; }
+
+  textarea {
+    width: 100%; padding: 12px 14px;
+    font-size: 13.5px; font-family: 'Noto Sans TC', sans-serif;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical; min-height: 120px; line-height: 1.7;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+
+  .feedback-box {
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 13px; line-height: 1.7;
+    margin-top: 1rem;
+  }
+  .feedback-box.good { background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-border); }
+  .feedback-box.warn { background: var(--amber-bg); color: var(--amber-text); border: 0.5px solid var(--amber-border); }
+  .feedback-box.bad { background: var(--red-bg); color: var(--red-text); border: 0.5px solid var(--red-border); }
+  .feedback-box .fb-score { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+
+  .model-answer {
+    margin-top: 1rem;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+  .model-answer .ma-label { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.08em; margin-bottom: 8px; text-transform: uppercase; }
+  .model-answer pre { font-size: 13px; font-family: 'Noto Sans TC', sans-serif; white-space: pre-wrap; line-height: 1.7; color: var(--text); }
+
+  .btn-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.25rem; }
+  button {
+    padding: 10px 24px;
+    font-size: 14px; font-weight: 500;
+    font-family: 'Noto Sans TC', sans-serif;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 0.5px solid var(--border2);
+    background: var(--surface);
+    color: var(--text);
+  }
+  button:hover { background: var(--surface2); }
+  button:active { transform: scale(0.98); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.primary:hover { background: #1d4ed8; }
+  button.hidden, .hidden { display: none !important; }
+
+  /* Intro */
+  .intro-hero { text-align: center; padding: 2rem 0 1.5rem; }
+  .intro-hero .big { font-size: 52px; margin-bottom: 8px; }
+  .intro-hero h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .intro-hero p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .stages-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 1.25rem 0; }
+  .sp-item { background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; }
+  .sp-item .sp-num { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+  .sp-item .sp-name { font-weight: 500; }
+  .sp-item .sp-pts { font-size: 11px; color: var(--text3); }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .info-item label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 5px; }
+  .info-item input {
+    width: 100%; padding: 9px 12px; font-size: 14px;
+    font-family: 'Noto Sans TC', sans-serif;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--surface); color: var(--text);
+  }
+  .info-item input:focus { outline: none; border-color: var(--accent); }
+  .info-item.full { grid-column: span 2; }
+
+  /* Result */
+  .score-big { font-size: 64px; font-weight: 700; text-align: center; letter-spacing: -0.03em; margin: 1rem 0 4px; }
+  .grade-tag { text-align: center; margin-bottom: 1.5rem; }
+  .grade-tag span { display: inline-block; font-size: 14px; font-weight: 500; padding: 4px 18px; border-radius: 999px; }
+  .breakdown { border-top: 0.5px solid var(--border); margin-top: 1rem; }
+  .br-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); font-size: 14px; }
+  .br-row:last-child { border-bottom: none; font-weight: 700; font-size: 16px; }
+  .br-row .br-score { font-weight: 500; }
+  .result-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1.25rem; }
+  .rm-item { background: var(--surface2); border-radius: var(--radius); padding: 10px 14px; }
+  .rm-item .rm-label { font-size: 11px; color: var(--text3); margin-bottom: 3px; }
+  .rm-item .rm-val { font-size: 15px; font-weight: 700; }
+  .teacher-note { text-align: center; font-size: 12px; color: var(--text3); margin-top: 1.5rem; }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 22px; }
+    .stages-preview { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-item.full { grid-column: span 1; }
+    .result-meta { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="klass">Email 寫作教學</div>
+    <h1>拒絕 Error 的職場信件</h1>
+    <p>授課老師：洪瓊芳｜共四關・滿分 100 分</p>
+  </header>
+
+  <!-- INTRO -->
+  <div id="view-intro">
+    <div class="card">
+      <div class="intro-hero">
+        <div class="big">✉️</div>
+        <h2>Email 寫作闖關遊戲</h2>
+        <p>每關 25 分，答題完成後即時顯示得分與回饋<br>最後產生你的個人成績單</p>
+      </div>
+      <div class="stages-preview">
+        <div class="sp-item"><div class="sp-num">第一關</div><div class="sp-name">主旨偵錯</div><div class="sp-pts">25 分</div></div>
+        <div class="sp-item"><div class="sp-num">第二關</div><div class="sp-name">找出信件錯誤</div><div class="sp-pts">25 分</div></div>
+        <div class="sp-item"><div class="sp-num">第三關</div><div class="sp-name">改寫開頭句</div><div class="sp-pts">25 分</div></div>
+        <div class="sp-item"><div class="sp-num">第四關</div><div class="sp-name">完整 Email 寫作</div><div class="sp-pts">25 分</div></div>
+      </div>
+      <hr style="border:none;border-top:0.5px solid var(--border);margin:1.25rem 0;" />
+      <div class="info-grid">
+        <div class="info-item">
+          <label>班級</label>
+          <input id="inp-class" placeholder="如：光電二甲" />
+        </div>
+        <div class="info-item">
+          <label>學號</label>
+          <input id="inp-sid" placeholder="如：41230001" />
+        </div>
+        <div class="info-item full">
+          <label>姓名</label>
+          <input id="inp-name" placeholder="請輸入你的姓名" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="primary" onclick="startGame()">開始挑戰 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="view-game" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="prog-label">第一關 / 共四關</span>
+        <span id="prog-pts">累計 0 分</span>
+      </div>
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="card">
+      <div class="stage-badge" id="stage-badge"></div>
+      <div class="stage-title" id="stage-title"></div>
+      <div class="stage-desc" id="stage-desc"></div>
+      <div id="sample-wrap"></div>
+      <div id="rubric-wrap"></div>
+      <div id="content-wrap"></div>
+      <div id="feedback-wrap"></div>
+      <div id="model-wrap"></div>
+      <div class="btn-row">
+        <button id="btn-submit" onclick="submitStage()">送出答案</button>
+        <button id="btn-next" class="primary hidden" onclick="nextStage()">下一關 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="view-result" class="hidden">
+    <div class="card">
+      <div style="text-align:center;font-size:13px;color:var(--text3);margin-bottom:4px;">本次闖關成績</div>
+      <div class="score-big" id="score-big"></div>
+      <div class="grade-tag" id="grade-tag"></div>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="result-meta" id="result-meta"></div>
+    </div>
+    <div class="teacher-note">Email 寫作教學｜授課老師：洪瓊芳<br>請截圖或列印此頁作為繳交憑證</div>
+  </div>
+</div>
+
+<script>
+const stages = [
+  {
+    label: "第一關", title: "主旨偵錯題", points: 25, type: "multi",
+    desc: "下列哪些是「合格」的 Email 主旨？\n請選出所有正確的選項（可複選）。",
+    options: [
+      { text: "老師", correct: false },
+      { text: "作業", correct: false },
+      { text: "急件", correct: false },
+      { text: "【光電二甲王小明】詢問3/18實驗課請假事宜", correct: true },
+      { text: "【工管三乙陳怡婷】補交期中報告申請", correct: true },
+      { text: "請問", correct: false },
+      { text: "【面試資料補件】OO公司實習申請文件補送", correct: true },
+      { text: "（空白，沒有主旨）", correct: false }
+    ],
+    feedback: {
+      full: "完美！合格主旨必須讓收信人一眼就懂：身分（系級＋姓名）＋事由。單字主旨或空白都是地雷。",
+      partial: "部分正確。合格主旨格式：【身分】＋事由，像「老師」「作業」「急件」都太模糊，收信人無法判斷優先序。",
+      wrong: "記住：主旨是寫給收信人看的，要讓對方不用猜。格式建議：【系級＋姓名】事由。"
+    }
+  },
+  {
+    label: "第二關", title: "找出 Email 的錯誤", points: 25, type: "multi",
+    desc: "請閱讀下方這封 Email，勾選出所有有問題的地方（可複選）。",
+    sample: `收件者：123@gmail.com\n主旨：作業\n\n老師你好\n我昨天忘記交作業\n可以補交嗎\n真的很急\n麻煩快回\n謝謝\n\n附件：final1234.docx`,
+    options: [
+      { text: "主旨「作業」太空泛，看不出是誰或哪一門課的作業", correct: true },
+      { text: "沒有交代身分（系別、班級、姓名、學號）", correct: true },
+      { text: "附件檔名「final1234.docx」無法辨識內容", correct: true },
+      { text: "沒說是哪一門課、哪一次的作業", correct: true },
+      { text: "「真的很急、麻煩快回」語氣不夠正式", correct: true },
+      { text: "寄件人信箱格式不正確", correct: false },
+      { text: "有寫「謝謝」，結尾完全正確", correct: false }
+    ],
+    feedback: {
+      full: "全對！這封信犯了五個主要錯誤：主旨不清、沒有身分、附件亂命名、內容缺漏、語氣不正式。",
+      partial: "有些找到了，但還有遺漏。每個問題都是 Email 的扣分點，對照「OK 的 Email 範例」再確認。",
+      wrong: "多練習。試著對照課程中「OK 的 Email 範例」，找出差異在哪裡。"
+    }
+  },
+  {
+    label: "第三關", title: "改寫開頭句", points: 25, type: "write",
+    desc: "請將下方「不合格的開頭句」改寫成符合規範的版本。\n\n改寫要求：\n① 交代自己是誰（系級＋姓名）\n② 說明與老師的關係（修哪門課）\n③ 說清楚寫信目的",
+    sample: "❌ 原句：「因為我昨天不舒服所以沒來上課，想請問一下。」",
+    placeholder: "請在此輸入改寫後的開頭段落...",
+    rubric: ["提到自己的系級與姓名", "說明修課關係（課名或老師名）", "清楚說明昨天不舒服的原因", "明確寫出目的（詢問請假或補課方式）"],
+    modelAnswer: `我是光電系二甲王小明，學號 4123XXXX，修習您本學期的「光學實驗」課程。\n因昨日身體不適，未能出席課程，特來信詢問請假程序及是否需補做相關實驗內容。`
+  },
+  {
+    label: "第四關", title: "完整 Email 寫作", points: 25, type: "write",
+    desc: "請根據以下情境，寫出一封完整且合格的 Email。\n\n📋 情境：你是光電系二甲學生，下週要進行實驗，但你們小組發現某項儀器預約時間和另一組衝突，需要寫信給老師詢問是否能調整時段。",
+    placeholder: "請在此寫出完整的 Email（含主旨說明、稱謂、開頭、正文、結尾、署名）...",
+    rubric: ["主旨清楚（含身分＋事由）", "有稱謂（如：老師您好）", "開頭交代身分與修課關係", "說明儀器衝突情況（是什麼、什麼時間）", "提出具體請求（詢問能否調整）", "結尾有明確請求＋禮貌收束", "有署名（姓名、學號）"],
+    modelAnswer: `主旨：【光電二甲王小明】詢問實驗儀器預約調整事宜\n\n王老師您好：\n我是光電系二甲王小明，學號 4123XXXX，修習您本學期的「光電實驗」課程。\n因下週三上午的儀器預約時段，我們小組（第三組）與另一組時間相衝突，無法同時使用設備。\n想請問老師是否可協助調整預約順序，或建議我們在其他時段進行實驗。\n若需要填寫申請或提供資料，我們會盡快配合。\n再麻煩老師撥空回覆，非常感謝！\n\n敬祝 順心\n光電二甲 王小明\n學號：4123XXXX`
+  }
+];
+
+let current = 0;
+let scores = [];
+let userInfo = {};
+let answered = false;
+
+function startGame() {
+  const c = document.getElementById('inp-class').value.trim();
+  const n = document.getElementById('inp-name').value.trim();
+  const s = document.getElementById('inp-sid').value.trim();
+  if (!c || !n || !s) { alert('請填寫班級、姓名和學號後再開始！'); return; }
+  userInfo = { cls: c, name: n, sid: s };
+  document.getElementById('view-intro').classList.add('hidden');
+  document.getElementById('view-game').classList.remove('hidden');
+  loadStage(0);
+}
+
+function loadStage(idx) {
+  answered = false;
+  current = idx;
+  const st = stages[idx];
+  updateProgress();
+  document.getElementById('stage-badge').textContent = st.label + '　共四關';
+  document.getElementById('stage-title').textContent = st.title;
+  document.getElementById('stage-desc').textContent = st.desc;
+  document.getElementById('feedback-wrap').innerHTML = '';
+  document.getElementById('model-wrap').innerHTML = '';
+  document.getElementById('btn-submit').classList.remove('hidden');
+  document.getElementById('btn-next').classList.add('hidden');
+
+  // sample
+  const sw = document.getElementById('sample-wrap');
+  sw.innerHTML = st.sample ? `<div class="email-preview">${st.sample}</div>` : '';
+
+  // rubric
+  const rw = document.getElementById('rubric-wrap');
+  if (st.rubric) {
+    rw.innerHTML = `<div class="rubric-box card-sm" style="background:var(--surface2);border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;">
+      <div class="rb-label">評分標準（每項約 ${Math.round(st.points/st.rubric.length)} 分）</div>
+      ${st.rubric.map((r,i)=>`<div class="rubric-item"><div class="ri-num">${i+1}</div><span>${r}</span></div>`).join('')}
+    </div>`;
+  } else { rw.innerHTML = ''; }
+
+  // content
+  const cw = document.getElementById('content-wrap');
+  if (st.type === 'multi') {
+    cw.innerHTML = `<div class="options-list">${st.options.map((o,i)=>`<label class="opt-label" id="opt-${i}"><input type="checkbox" value="${i}" />${o.text}</label>`).join('')}</div>`;
+  } else {
+    cw.innerHTML = `<textarea id="write-ans" placeholder="${st.placeholder}"></textarea>`;
+  }
+}
+
+function updateProgress() {
+  const bar = document.getElementById('progress-bar');
+  bar.innerHTML = stages.map((_,i)=>{
+    let cls = 'prog-seg';
+    if(i < current) cls += ' done';
+    else if(i === current) cls += ' active';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  document.getElementById('prog-label').textContent = `第 ${current+1} 關 / 共四關`;
+  const total = scores.reduce((a,b)=>(a||0)+(b||0),0);
+  document.getElementById('prog-pts').textContent = `累計 ${total} 分`;
+}
+
+function submitStage() {
+  if (answered) return;
+  const st = stages[current];
+  let score = 0;
+  let fbCls, fbHtml;
+
+  if (st.type === 'multi') {
+    const checks = document.querySelectorAll('#content-wrap input[type=checkbox]');
+    const selected = new Set();
+    checks.forEach((c,i) => { if(c.checked) selected.add(i); });
+    const correctSet = new Set(st.options.map((o,i)=>o.correct?i:-1).filter(i=>i>=0));
+    let correct=0, wrong=0;
+    st.options.forEach((opt,i)=>{
+      const el = document.getElementById(`opt-${i}`);
+      if(opt.correct && selected.has(i)){ el.className='opt-label correct'; correct++; }
+      else if(!opt.correct && selected.has(i)){ el.className='opt-label wrong'; wrong++; }
+      else if(opt.correct && !selected.has(i)){ el.className='opt-label missed'; }
+      else { el.className='opt-label neutral'; }
+    });
+    score = Math.max(0, Math.round(st.points * (correct - wrong) / correctSet.size));
+    score = Math.min(st.points, score);
+    const ratio = wrong===0 ? correct/correctSet.size : (correct-wrong)/correctSet.size;
+    const fb = ratio>=1 ? st.feedback.full : ratio>=0.5 ? st.feedback.partial : st.feedback.wrong;
+    fbCls = ratio>=1 ? 'good' : ratio>=0.5 ? 'warn' : 'bad';
+    fbHtml = `<div class="fb-score">${score} / ${st.points} 分</div>${fb}`;
+  } else {
+    const ans = (document.getElementById('write-ans').value||'').trim();
+    if (!ans) { alert('請先輸入你的回答！'); return; }
+    let matched = 0;
+    st.rubric.forEach(r => {
+      const keys = r.replace(/[（(）)【】「」、，,。？！\s]/g,' ').split(' ').filter(k=>k.length>1);
+      if (keys.some(k => ans.includes(k.slice(0,2)))) matched++;
+    });
+    const ratio = matched / st.rubric.length;
+    score = Math.round(st.points * ratio);
+    score = Math.max(5, Math.min(st.points, score));
+    fbCls = ratio>=0.85 ? 'good' : ratio>=0.55 ? 'warn' : 'bad';
+    const msg = ratio>=0.85 ? '寫得很好！已包含大部分要素。' : ratio>=0.55 ? '基本架構正確，但有些要素尚未完整呈現。' : '需要加強，請對照評分標準逐一確認。';
+    fbHtml = `<div class="fb-score">${score} / ${st.points} 分（初步評估）</div>${msg}`;
+    // show model answer
+    document.getElementById('model-wrap').innerHTML = `<div class="model-answer"><div class="ma-label">參考範例</div><pre>${st.modelAnswer}</pre></div>`;
+  }
+
+  scores[current] = score;
+  document.getElementById('feedback-wrap').innerHTML = `<div class="feedback-box ${fbCls}">${fbHtml}</div>`;
+  document.getElementById('btn-submit').classList.add('hidden');
+  const bn = document.getElementById('btn-next');
+  bn.classList.remove('hidden');
+  bn.textContent = current < stages.length-1 ? '下一關 →' : '查看成績單';
+  updateProgress();
+  answered = true;
+}
+
+function nextStage() {
+  if (current < stages.length-1) { loadStage(current+1); }
+  else { showResult(); }
+}
+
+function showResult() {
+  document.getElementById('view-game').classList.add('hidden');
+  document.getElementById('view-result').classList.remove('hidden');
+  const total = scores.reduce((a,b)=>(a||0)+(b||0),0);
+  document.getElementById('score-big').textContent = total + ' 分';
+  const grade = total>=90?'優秀！Email 寫作功力一流':total>=75?'良好，再加強細節就更完美了':total>=60?'及格，建議複習格式規範':' 繼續加油，多練習正式 Email';
+  const gcolor = total>=90?'var(--green-text)':total>=75?'var(--blue-text)':total>=60?'var(--amber-text)':'var(--red-text)';
+  const gbg = total>=90?'var(--green-bg)':total>=75?'var(--blue-bg)':total>=60?'var(--amber-bg)':'var(--red-bg)';
+  const gborder = total>=90?'var(--green-border)':total>=75?'var(--blue-border)':total>=60?'var(--amber-border)':'var(--red-border)';
+  document.getElementById('grade-tag').innerHTML = `<span style="background:${gbg};color:${gcolor};border:0.5px solid ${gborder};">${grade}</span>`;
+  document.getElementById('breakdown').innerHTML = stages.map((st,i)=>`<div class="br-row"><span>${st.label}：${st.title}</span><span class="br-score">${scores[i]||0} / ${st.points}</span></div>`).join('') + `<div class="br-row"><span>總分</span><span>${total} / 100</span></div>`;
+  document.getElementById('result-meta').innerHTML = `
+    <div class="rm-item"><div class="rm-label">班級</div><div class="rm-val">${userInfo.cls}</div></div>
+    <div class="rm-item"><div class="rm-label">姓名</div><div class="rm-val">${userInfo.name}</div></div>
+    <div class="rm-item"><div class="rm-label">學號</div><div class="rm-val">${userInfo.sid}</div></div>
+  `;
+}
+</script>
+</body>
+</html>
